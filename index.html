@@ -12,7 +12,7 @@
 <style>
 /* VOICE: plain, calm, few words.
    IDEA: the enroute framed hairline grid, cut down to one screen.
-   PICTURE: an app window with toggle, slider, checkbox and a cursor clicking a button, in textured glyphs.
+   PICTURE: a giant cursor with click rings, in initia-style textured glyphs.
    COLOUR and TYPE: near-black, one blue accent; Pilat Wide (Archivo wide stand-in), Playwrite US Trad script, as initia.
    LAYOUT: header row, hero with picture, right column of three cards, footer. */
 :root{
@@ -161,60 +161,34 @@ const fall=(d,w)=>{w*=WK;return Math.exp(-(d/w)*(d/w))};
 const ring=(x,y,cx,cy,r,w)=>fall(Math.abs(Math.hypot(x-cx,y-cy)-r),w);
 const inEll=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<1;
 
-/* app window: title bar, sidebar, toggle, slider, checkbox, button, and a cursor clicking it */
 function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
-const rbox=(x,y,x0,y0,x1,y1,r)=>{const cx=Math.max(x0+r,Math.min(x,x1-r)),cy=Math.max(y0+r,Math.min(y,y1-r));return Math.hypot(x-cx,y-cy)-r};
-const CUR=[[0,0],[0,.42],[.1,.33],[.17,.48],[.24,.45],[.17,.3],[.3,.3]];
-function value(x,y,A){
-  const C=phone?A*.5:A-.5;
-  const s=phone?.36:.78, Y=phone?.64:.04;
-  x=(x-C)/s;y=(y-Y)/s;
-  let v=0;
-  const X0=-.6,X1=.5,Y0=.12,Y1=.86;
-  /* cursor first, it sits on top */
-  const cx=(x-.17)/.95,cy=(y-.6)/.95;
-  if(inPoly(cx,cy,CUR)){const e=Math.min(...CUR.map((p,i)=>{const q=CUR[(i+1)%CUR.length];return segD(cx,cy,...p,...q)}));return e<.03?.97:.5}
-  const d=rbox(x,y,X0,Y0,X1,Y1,.04);
-  if(d>.0)return fall(d,.012);
-  v=Math.max(.16,fall(-d,.012));
-  if(y<Y0+.08){v=Math.max(v,.42);[0,1,2].forEach(i=>{v=Math.max(v,fall(Math.hypot(x-(X0+.06+i*.05),y-(Y0+.04)),.014))})}
-  v=Math.max(v,.7*fall(Math.abs(y-(Y0+.08)),.006));
-  /* sidebar */
-  if(x<X0+.24){v=Math.max(v,.26);[.3,.38,.46,.54].forEach((yy,i)=>{if(Math.abs(y-yy)<.012&&x>X0+.05&&x<X0+.19-(i%2)*.04)v=Math.max(v,i===0?.9:.5)})}
-  v=Math.max(v,.6*fall(Math.abs(x-(X0+.24)),.006)*(y>Y0+.08?1:0));
-  /* toggle on */
-  const td=rbox(x,y,-.26,.26,-.06,.35,.045);
-  if(td<0)v=Math.max(v,.62);
-  v=Math.max(v,fall(Math.hypot(x+.105,y-.305),.03)>.5?.97:0);
-  v=Math.max(v,.85*fall(Math.abs(td),.008));
-  if(Math.abs(y-.305)<.012&&x>.02&&x<.34)v=Math.max(v,.45);
-  /* slider */
-  if(Math.abs(y-.47)<.009&&x>-.26&&x<.38)v=Math.max(v,x<.12?.88:.42);
-  v=Math.max(v,ring(x,y,.12,.47,.035,.01));if(Math.hypot(x-.12,y-.47)<.025)v=.97;
-  /* checkbox ticked */
-  const cd=rbox(x,y,-.26,.58,-.18,.66,.012);
-  v=Math.max(v,fall(Math.abs(cd),.008));
-  v=Math.max(v,fall(poly(x,y,[[-.245,.62],[-.225,.645],[-.19,.595]]),.008));
-  if(Math.abs(y-.62)<.012&&x>-.13&&x<.06)v=Math.max(v,.45);
-  /* button */
-  const bd=rbox(x,y,.1,.7,.4,.79,.045);
-  if(bd<0)v=Math.max(v,.86);
-  v=Math.max(v,fall(Math.abs(bd),.01));
-  /* click rings around the cursor tip */
-  v=Math.max(v,.55*ring(x,y,.17,.6,.06,.006),.35*ring(x,y,.17,.6,.1,.006));
+/* a large textured cursor with click rings */
+const CUR=[[0,0],[0,.8],[.19,.62],[.32,.9],[.45,.84],[.32,.57],[.57,.57]];
+function cursorArt(x,y){
+  let v=0;const sh=[.035,.03];
+  const p=CUR.map(([a,b])=>[a-.2,b+.06]);
+  if(inPoly(x-sh[0],y-sh[1],p))v=.2;
+  if(inPoly(x,y,p)){const e=Math.min(...p.map((q,i)=>{const r=p[(i+1)%p.length];return segD(x,y,...q,...r)}));v=e<.03*WK?.95:.7}
+  [.1,.17,.24].forEach((r,i)=>{if(Math.abs(Math.hypot(x+.2,y-.06)-r)<.008*WK&&(x<-.22||y<.04))v=Math.max(v,.95-i*.25)});
   return v;
 }
+function value(x,y,A){
+  const C=phone?A*.5:A-.5;
+  const sc=phone?.4:.82, Y=phone?.6:.02;
+  return cursorArt((x-C)/sc,(y-Y)/sc);
+}
 function build(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;phone=W<700;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);seed=Array.from({length:cols*rows},()=>Math.random())}
-function compute(){const A=W/H;WK=Math.max(1,(CELL/H)/(phone?.36:.78)/.024);field=new Float32Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)field[j*cols+i]=value((i+.5)*CELL/H,(j+.5)*CELL/H,A)}
-const glyph=v=>v>.82?"■":v>.6?"×":v>.4?"○":v>.13?"·":"";
+function compute(){const A=W/H;WK=Math.max(1,(CELL/H)/(phone?.4:.82)/.024);field=new Float32Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)field[j*cols+i]=value((i+.5)*CELL/H,(j+.5)*CELL/H,A)}
+const TEX=["|","|","×","×","○","·"];
+const glyph=(v,i,j)=>v>.82?"■":v>.6?TEX[(i+j)%6]:v>.3?((i+2*j)%3?"·":"×"):v>.13?((i+j)%2?"·":""):"";
 function draw(t){
   ctx.clearRect(0,0,W,H);ctx.font=`600 ${CELL-3}px "Geist Mono", ui-monospace, monospace`;ctx.textAlign="center";ctx.textBaseline="middle";
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
     const k=j*cols+i,s=seed[k];let v=field[k];
-    if(!reduce&&t)v*=.84+.16*Math.sin(t/900+s*6.28);
-    if(v<.1&&s>.988)v=.12;
-    const g=glyph(v);if(!g)continue;
-    ctx.fillStyle=v>.82&&s>.7?"#7cc4ff":v>.6?"#8a8f93":v>.4?"#5f6468":"#34383b";
+    if(v<.1&&s>.988)v=.15;
+    const g=glyph(v,i,j);if(!g)continue;
+    ctx.fillStyle=v>.82?(s>.72?"#7cc4ff":"#b9bec2"):v>.6?"#7d8286":v>.3?"#4e5357":"#34383b";
+    if(!reduce&&t&&v>.6&&v<=.82&&Math.sin(t/700+s*6.28)>.6)ctx.fillStyle="#b9bec2";
     ctx.fillText(g,i*CELL+CELL/2,j*CELL+CELL/2);
   }
 }
