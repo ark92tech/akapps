@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ark's Apps</title>
+<meta name="description" content="Ark's Apps: an interface designer building the apps that run day-to-day business operations. Over ten years of UX and UI design, now building complete systems with AI agents.">
+<link rel="canonical" href="https://akapps.uk/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0c;--cell:#101010;--line:#26292c;--ink:#f2f3f3;--muted:#9ba0a4;--faint:#5d6266;
+  --accent:#7cc4ff;
+  --blue:#7cc4ff;--lime:#c6f24e;--yellow:#ffcc00;--coral:#ff6b57;
+  --display:"Archivo","Arial Black",system-ui,sans-serif;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --serif:"Instrument Serif",Georgia,serif;
+  --col:380px;--hd:64px;color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.frame{min-height:100%;overflow-x:clip;display:grid;grid-template-rows:var(--hd) 1fr auto;border-inline:1px solid var(--line);max-width:1600px;margin:0 auto}
+.hd{display:grid;grid-template-columns:var(--hd) auto 1fr var(--col);border-bottom:1px solid var(--line)}
+.hd>*{display:flex;align-items:center}
+.sw-btn{justify-content:center;border-right:1px solid var(--line);height:100%;width:100%}
+.dots{display:grid;grid-template-columns:repeat(2,6px);gap:4px}
+.dots i{width:6px;height:6px;background:var(--muted);border-radius:1px;transition:background .2s}
+.sw-btn:hover .dots i,.sw-btn[aria-expanded="true"] .dots i{background:var(--ink)}
+.logo{gap:10px;padding:0 24px;font-family:var(--display);font-stretch:125%;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo .sfx{font-family:var(--body);font-stretch:100%;font-weight:300;color:var(--muted);font-size:16px}
+.mark{width:22px;height:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.mark i{background:var(--ink);border-radius:1px}
+.mark i.o{background:transparent}
+.mark i.a{background:var(--accent);transition:background .3s}
+.nav{justify-content:center;gap:36px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+.hd-r{justify-content:flex-end;border-left:1px solid var(--line)}
+.apps{display:flex;align-items:center;gap:10px;height:100%;padding:0 22px;font-family:var(--display);font-stretch:125%;font-weight:700;font-size:13px;letter-spacing:.04em}
+.apps:hover{color:var(--accent)}
+.tiles{display:flex;gap:3px}
+.tiles i{width:9px;height:9px;border:1.5px solid currentColor;border-radius:1px;opacity:.75}
+.tiles i:nth-child(3){background:currentColor}
+.menu{width:var(--hd);height:100%;border-left:1px solid var(--line);display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu i{width:20px;height:1.5px;background:var(--ink)}
+.sw{position:absolute;top:calc(var(--hd) + 8px);left:8px;width:300px;background:#141515;border:1px solid var(--line);border-radius:10px;padding:6px;z-index:20;display:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.sw.open{display:block}
+.sw a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:7px}
+.sw a:hover{background:#1c1d1e}
+.sw .nm{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:15px}
+.sw .nm span{font-family:var(--body);font-stretch:100%;font-weight:300;color:var(--muted)}
+.sw .chip{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.sw .ck{margin-left:auto;color:var(--ink);opacity:0}
+.sw a[aria-current="page"] .ck{opacity:1}
+.sw hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.sw .note{font-family:var(--mono);font-size:11px;color:var(--faint);padding:6px 12px 8px;letter-spacing:.04em}
+.bd{display:grid;grid-template-columns:var(--hd) 1fr var(--col);min-height:560px}
+.gut{border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:18px}
+.badge{width:26px;height:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+.badge i{border-radius:1px}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:56px 56px 64px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(12,12,12,.88) 42%,rgba(12,12,12,0) 72%);pointer-events:none}
+.copy{position:relative;max-width:680px;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow i{width:8px;height:8px;background:var(--accent);border-radius:1px;transition:background .3s}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.sub{font-size:17px;color:#c4c8cb;max-width:54ch;text-wrap:pretty}
+.pts{list-style:none;display:grid;gap:8px;font-size:15px;color:#c4c8cb;max-width:56ch}
+.pts li{display:flex;gap:10px}
+.pts li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;background:var(--accent);border-radius:1px}
+.pts:empty{display:none}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:150px;height:50px;padding:0 26px;border:1.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-stretch:112%;font-weight:600;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.pri{border-color:var(--accent);background:var(--accent);color:#0c0c0c}
+.pill.pri:hover{background:transparent;color:var(--accent)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+.col{border-left:1px solid var(--line);display:grid;grid-template-rows:repeat(3,1fr) auto auto}
+.prod{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px 24px;border-bottom:1px solid var(--line);transition:background .2s}
+.prod:hover,.prod[aria-current="page"]{background:var(--cell)}
+.prod .ic{position:absolute;top:22px;left:24px}
+.prod .go{position:absolute;top:20px;right:22px;color:var(--faint);font-family:var(--mono);font-size:13px;transition:color .2s,transform .2s}
+.prod:hover .go{color:var(--ink);transform:translateX(3px)}
+.prod .t{display:flex;align-items:baseline;gap:8px;justify-content:flex-end}
+.prod .sc{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1}
+.prod .sn{font-family:var(--display);font-stretch:125%;font-weight:600;font-size:18px}
+.prod .d{font-size:13px;color:var(--muted);text-align:right}
+.prod .bar{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--pc);opacity:0;transition:opacity .2s}
+.prod:hover .bar,.prod[aria-current="page"] .bar{opacity:1}
+.px{display:grid;grid-template-columns:repeat(5,5px);gap:2px}
+.px i{width:5px;height:5px;border-radius:1px}
+.soc{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line)}
+.soc a{height:62px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);border-right:1px dashed var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.soc a:last-child{border-right:0}
+.soc a:hover{color:var(--ink)}
+.soc svg{width:18px;height:18px}
+.where{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+.ft{display:grid;grid-template-columns:var(--hd) 1fr var(--col);border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
+.ft>div{min-width:0;padding:18px 24px;display:flex;gap:28px;align-items:center}
+.ft .strip{gap:40px;font-family:var(--display);font-stretch:125%;font-weight:700;font-size:13px;color:#4a4f53;letter-spacing:.06em;text-transform:uppercase}
+.ft .legal{justify-content:flex-end;border-left:1px solid var(--line)}
+.ft a:hover{color:var(--ink)}
+@media (max-width:900px){
+  .hd{grid-template-columns:var(--hd) 1fr auto}
+  .nav{display:none}
+  .hd-r{border-left:0}
+  .menu{display:flex}
+  .logo{padding:0 14px;font-size:17px;gap:8px;min-width:0}
+  .logo .sfx{font-size:14px}
+  .mark{flex-shrink:0;width:18px;height:18px}
+  .apps{padding:0 14px}
+  .apps .tiles{display:none}
+  .bd{grid-template-columns:minmax(0,1fr)}
+  .hd,.ft{grid-template-columns:var(--hd) minmax(0,1fr) auto}
+  .gut{display:none}
+  .hero{padding:44px 18px 48px;min-height:480px}
+  .hero .veil{background:linear-gradient(180deg,rgba(12,12,12,.6),rgba(12,12,12,.85))}
+  .col{border-left:0;border-top:1px solid var(--line);grid-template-rows:none}
+  .prod{min-height:120px}
+  .ft{grid-template-columns:minmax(0,1fr)}
+  .ft>div:first-child{display:none}
+  .ft .strip{overflow:hidden;white-space:nowrap}
+  .ft .legal{justify-content:flex-start;border-left:0;padding-top:0;flex-wrap:wrap;gap:12px 28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="hd">
+    <button class="sw-btn" id="swBtn" aria-haspopup="true" aria-expanded="false" aria-label="Pages"><span class="dots"><i></i><i></i><i></i><i></i></span></button>
+    <a class="logo" href="#home"><span class="mark" aria-hidden="true"><i></i><i class="o"></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="o"></i><i></i></span><span>Ark's Apps</span><span class="sfx" id="logoSfx"></span></a>
+    <nav class="nav" aria-label="Main"><a href="#how" data-v="how">How I work</a><a href="#enroute" data-v="enroute">Work</a><a href="#about" data-v="about">About</a><a href="#contact" data-v="contact">Contact</a></nav>
+    <div class="hd-r"><a class="apps" href="#contact">START A PROJECT <span class="tiles" aria-hidden="true"><i></i><i></i><i></i></span></a><button class="menu" id="menuBtn" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  </header>
+
+  <div class="sw" id="sw" role="menu" aria-label="Pages">
+    <a href="#home" data-v="home" role="menuitem"><span class="chip" style="background:var(--blue)"></span><span class="nm">Ark's Apps</span><span class="ck">✓</span></a>
+    <a href="#how" data-v="how" role="menuitem"><span class="chip" style="background:var(--ink)"></span><span class="nm">How I work</span><span class="ck">✓</span></a>
+    <a href="#enroute" data-v="enroute" role="menuitem"><span class="chip" style="background:var(--lime)"></span><span class="nm">enroute <span>case study</span></span><span class="ck">✓</span></a>
+    <a href="#about" data-v="about" role="menuitem"><span class="chip" style="background:var(--yellow)"></span><span class="nm">About</span><span class="ck">✓</span></a>
+    <a href="#contact" data-v="contact" role="menuitem"><span class="chip" style="background:var(--coral)"></span><span class="nm">Contact</span><span class="ck">✓</span></a>
+    <hr>
+    <div class="note">APPS FOR BUSINESS OPERATIONS</div>
+  </div>
+
+  <main class="bd">
+    <div class="gut"><span class="badge" id="badge" aria-hidden="true"></span></div>
+    <section class="hero" aria-labelledby="h1">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <div class="veil"></div>
+      <div class="copy">
+        <p class="eyebrow"><i></i><span id="eb"></span></p>
+        <h1 id="h1"></h1>
+        <p class="sub" id="sub"></p>
+        <ul class="pts" id="pts"></ul>
+        <div class="ctas"><a class="pill pri" id="c1" href="#"></a><a class="pill" id="c2" href="#"></a></div>
+        <p class="meta" id="meta"></p>
+      </div>
+    </section>
+
+    <aside class="col" aria-label="Work">
+      <a class="prod" href="#enroute" data-v="enroute" style="--pc:var(--lime)"><span class="bar"></span><span class="ic px" data-c="#c6f24e" data-p="0101011111010100111001010"></span><span class="go">→</span><span class="t"><span class="sc">enroute</span><span class="sn">delivery ops</span></span><span class="d">Cargo bike planning, rider app and LoRa radio</span></a>
+      <a class="prod" href="#how" data-v="how" style="--pc:var(--ink)"><span class="bar"></span><span class="ic px" data-c="#f2f3f3" data-p="1110010001111110001001110"></span><span class="go">→</span><span class="t"><span class="sc">your ops</span><span class="sn">system</span></span><span class="d">Planning, field work, fleets, teams and hours</span></a>
+      <a class="prod" href="#about" data-v="about" style="--pc:var(--yellow)"><span class="bar"></span><span class="ic px" data-c="#ffcc00" data-p="0111010001100011000101110"></span><span class="go">→</span><span class="t"><span class="sc">10+ years</span><span class="sn">UX and UI</span></span><span class="d">Interface design, now complete systems with AI agents</span></a>
+      <div class="soc">
+        <a href="mailto:hello@akapps.uk" aria-label="Email hello@akapps.uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>Email</a>
+        <a href="https://github.com/ark92tech" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+      </div>
+      <div class="where"><span>Ryde · Isle of Wight · UK</span><span id="clock">--:--</span></div>
+    </aside>
+  </main>
+
+  <footer class="ft">
+    <div></div>
+    <div class="strip"><span>Operations</span><span>Interfaces</span><span>Field apps</span><span>Planning</span><span>Offline</span><span>AI agents</span></div>
+    <div class="legal"><a href="mailto:hello@akapps.uk">hello@akapps.uk</a><span>© 2026 Arkadzi Kaufman, trading as Ark's Apps</span></div>
+  </footer>
+</div>
+
+<script>
+const VIEWS={
+  home:{accent:"#7cc4ff",art:"grid",sfx:"",eb:"Ark's Apps · Ryde, Isle of Wight",
+    h:"Apps that run your business operations",
+    s:"I'm Ark, an interface designer. I design and build the systems a business runs on every day: planning, field work, fleets, teams and hours. Clear screens for the people doing the work, and the data behind them.",
+    pts:["Over ten years of UX and UI design","Now building complete systems with AI agents","From the first sketch to a live app your team uses"],
+    c1:["Start a project","#contact"],c2:["See enroute","#enroute"],meta:"Web apps · iOS and Android · offline-ready"},
+  how:{accent:"#f2f3f3",art:"mesh",sfx:"how I work",eb:"How I work",
+    h:"Map the work. Design the screens. Build the system.",
+    s:"Most operations already run on spreadsheets, chats and memory. I turn that into one system your team actually likes to use.",
+    pts:["Map: shadow the day, list every step and every way it goes wrong","Design: one clear screen per step, tested with the people who use it","Build: web and phone apps, database and integrations, built fast with AI agents","Run: pilot on real work, fix what the field finds, then hand it over"],
+    c1:["Start a project","#contact"],c2:["Case study","#enroute"],meta:"Fixed scope · weekly demos · you own the code"},
+  enroute:{accent:"#c6f24e",art:"route",sfx:"enroute",eb:"Case study · enroute",
+    h:"A delivery system that keeps working when the network doesn't",
+    s:"enroute runs cargo bike deliveries on the Isle of Wight: a web planner for base and an app for riders. Built around the way riders actually work, tested against 40+ real-life scenarios.",
+    pts:["Routes, bike checks, handovers with photo and GPS proof","Shift log for hours and invoices, fleet parts life","Works offline, with LoRa radio when there's no signal"],
+    c1:["Start a project","#contact"],c2:["How I work","#how"],meta:"Next.js · Expo · Supabase · LoRa · in development 2027"},
+  about:{accent:"#ffcc00",art:"ride",sfx:"about",eb:"About",
+    h:"Designer first. Now building the whole thing.",
+    s:"For over ten years I designed interfaces for other people's products. I also work in the field: riding cargo bikes and keeping an e-scooter fleet running. So I build for the people on the ground, not just the office.",
+    pts:["UX and UI design since the early 2010s","Field technician and cargo bike rider","Builds with Claude, Supabase and Vercel"],
+    c1:["Get in touch","#contact"],c2:["How I work","#how"],meta:"Ark Kaufman · Ryde, Isle of Wight"},
+  contact:{accent:"#ff6b57",art:"mesh",sfx:"contact",eb:"Contact",
+    h:"Tell me how your day runs",
+    s:"Send a short note about your business and what slows the team down. I'll reply with a first idea of what a system could look like.",
+    pts:[],
+    c1:["hello@akapps.uk","mailto:hello@akapps.uk"],c2:["See enroute","#enroute"],meta:"Based on the Isle of Wight · working UK-wide"}
+};
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let view="home",art="grid";
+function render(){
+  const h=location.hash.slice(1);
+  view=VIEWS[h]?h:"home";
+  const v=VIEWS[view];art=v.art;
+  root.style.setProperty("--accent",v.accent);
+  $("logoSfx").textContent=v.sfx;
+  $("eb").textContent=v.eb;$("h1").textContent=v.h;$("sub").textContent=v.s;
+  $("pts").innerHTML=v.pts.map(p=>`<li>${p}</li>`).join("");
+  $("c1").textContent=v.c1[0];$("c1").href=v.c1[1];
+  $("c2").textContent=v.c2[0];$("c2").href=v.c2[1];
+  $("meta").textContent=v.meta;
+  document.querySelectorAll("[data-v]").forEach(a=>{a.dataset.v===view?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  document.title=view==="home"?"Ark's Apps":(v.eb+" · Ark's Apps");
+  drawStatic();
+}
+const sw=$("sw"),swBtn=$("swBtn");
+function toggle(o){sw.classList.toggle("open",o);swBtn.setAttribute("aria-expanded",o)}
+swBtn.addEventListener("click",e=>{e.stopPropagation();toggle(!sw.classList.contains("open"))});
+$("menuBtn").addEventListener("click",e=>{e.stopPropagation();toggle(!sw.classList.contains("open"))});
+document.addEventListener("click",e=>{if(!sw.contains(e.target))toggle(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
+sw.addEventListener("click",e=>{if(e.target.closest("a"))toggle(false)});
+document.querySelectorAll(".px").forEach(el=>{const c=el.dataset.c;el.innerHTML=[...el.dataset.p].map(b=>`<i style="background:${b==="1"?c:"#222527"}"></i>`).join("")});
+$("badge").innerHTML=[..."0010001110111110111000100"].map((b,i)=>`<i style="background:${b==="1"?(i===12?"var(--accent)":"#3a3e42"):"transparent"}"></i>`).join("");
+function tick(){try{$("clock").textContent=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}).format(new Date())+" UK"}catch(e){}}
+tick();setInterval(tick,30000);
+
+const cv=$("art"),ctx=cv.getContext("2d");const CELL=15;
+let W=0,H=0,cols=0,rows=0,field=[],seed=[];
+function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay;const t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy)));const x=ax+t*dx-px,y=ay+t*dy-py;return Math.hypot(x,y)}
+function poly(px,py,pts){let d=1e9;for(let i=0;i<pts.length-1;i++)d=Math.min(d,segDist(px,py,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]));return d}
+const fall=(d,w)=>Math.exp(-(d/w)*(d/w));
+function ring(x,y,cx,cy,r,w){return fall(Math.abs(Math.hypot(x-cx,y-cy)-r),w)}
+function value(x,y,A){
+  const R=A>1.2?A*0.72:A*0.6;let v=0;
+  if(art==="grid"){
+    const scr=[[R-.5,.22],[R+.2,.22],[R+.2,.66],[R-.5,.66],[R-.5,.22]];
+    v=fall(poly(x,y,scr),.014);
+    v=Math.max(v,.8*fall(segDist(x,y,R-.5,.3,R+.2,.3),.008));
+    v=Math.max(v,.7*fall(segDist(x,y,R-.3,.3,R-.3,.66),.008));
+    if(x>R-.27&&x<R+.17&&y>.35&&y<.42)v=Math.max(v,.45);
+    if(x>R-.27&&x<R+.05&&y>.47&&y<.5)v=Math.max(v,.35);
+    if(x>R-.27&&x<R+.1&&y>.54&&y<.57)v=Math.max(v,.35);
+    const ph=[[R+.3,.36],[R+.46,.36],[R+.46,.72],[R+.3,.72],[R+.3,.36]];
+    v=Math.max(v,fall(poly(x,y,ph),.014));
+    v=Math.max(v,fall(Math.hypot(x-(R+.38),y-.52),.03));
+    v=Math.max(v,.55*fall(poly(x,y,[[R+.2,.5],[R+.3,.52]]),.008));
+    v=Math.max(v,.35*fall(Math.abs(y-.8),.008)*(x>R-.6&&x<R+.6?1:0));
+  }else if(art==="mesh"){
+    const nodes=[[R-.4,.7],[R-.05,.32],[R+.3,.6],[R+.5,.22],[R-.3,.3]];
+    nodes.forEach(n=>{v=Math.max(v,fall(Math.hypot(x-n[0],y-n[1]),.03));for(let k=1;k<3;k++)v=Math.max(v,ring(x,y,n[0],n[1],k*.07,.01)*(1-k*.25))});
+    [[0,1],[1,2],[2,3],[1,3],[4,1],[4,0]].forEach(([a,b])=>{v=Math.max(v,.45*fall(segDist(x,y,...nodes[a],...nodes[b]),.008))});
+  }else if(art==="route"){
+    const route=[[R-.55,.86],[R-.3,.78],[R-.22,.56],[R,.5],[R+.08,.28],[R+.34,.2],[R+.52,.4],[R+.42,.64],[R+.2,.74]];
+    v=fall(poly(x,y,route),.02);
+    route.forEach((p,i)=>{if(i%2===0)v=Math.max(v,ring(x,y,p[0],p[1],.04,.014))});
+    v=Math.max(v,fall(Math.hypot(x-(R+.08),y-.28),.035));
+  }else if(art==="ride"){
+    {const S=A>1.2?.74:.62,C=A>1.2?A*.67:A*.6;x=R-(x-C)/S;y=(y-.58)/S+.58;}
+    const fw=[R-.38,.71],fr=.105,rw=[R+.4,.665],rr=.15;
+    v=Math.max(ring(x,y,fw[0],fw[1],fr,.018),ring(x,y,rw[0],rw[1],rr,.02));
+    const box=[[R-.58,.37],[R-.13,.37],[R-.16,.6],[R-.5,.6],[R-.58,.37]];
+    v=Math.max(v,fall(poly(x,y,box),.016));
+    v=Math.max(v,fall(poly(x,y,[[R-.16,.6],[R+.02,.68],[rw[0],rw[1]]]),.017));
+    v=Math.max(v,fall(segDist(x,y,R+.02,.68,R+.11,.37),.016));
+    v=Math.max(v,fall(segDist(x,y,R+.05,.355,R+.19,.355),.014));
+    v=Math.max(v,fall(segDist(x,y,R+.09,.45,rw[0],rw[1]),.014));
+    v=Math.max(v,fall(segDist(x,y,R-.13,.37,R-.08,.22),.015));
+    v=Math.max(v,fall(segDist(x,y,R-.13,.22,R+.0,.205),.014));
+    v=Math.max(v,0.3*fall(Math.abs(y-.83),.01)*(x>R-.7&&x<R+.7?1:0));
+  }
+  return v;
+}
+function build(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cols=Math.ceil(W/CELL);rows=Math.ceil(H/CELL);seed=Array.from({length:cols*rows},()=>Math.random())}
+function compute(){const A=W/H;field=new Float32Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)field[j*cols+i]=value((i+.5)*CELL/H,(j+.5)*CELL/H,A)}
+function glyph(v){return v>.82?"■":v>.6?"○":v>.4?"×":v>.18?"·":""}
+function draw(t){
+  ctx.clearRect(0,0,W,H);ctx.font=`${CELL-3}px "Geist Mono", ui-monospace, monospace`;ctx.textAlign="center";ctx.textBaseline="middle";
+  const acc=getComputedStyle(root).getPropertyValue("--accent").trim()||"#fff";
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i,s=seed[k];let v=field[k];if(!reduce&&t){v*=0.82+0.18*Math.sin(t/900+s*6.28)}if(v<.18&&s>.985)v=.2;const g=glyph(v);if(!g)continue;ctx.fillStyle=v>.82&&s>.55?acc:(v>.6?"#8a8f93":v>.4?"#5f6468":"#3a3e42");ctx.fillText(g,i*CELL+CELL/2,j*CELL+CELL/2)}
+}
+function drawStatic(){if(!W)return;compute();draw(0)}
+let raf;function loop(t){draw(t);raf=requestAnimationFrame(loop)}
+function setup(){build();compute();if(reduce){draw(0)}else{cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{build();compute()},120)});
+addEventListener("hashchange",render);
+render();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(setup);
+</script>
+</body>
+</html>
