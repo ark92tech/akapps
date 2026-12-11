@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 <header class="hd">
   <div class="sq"><span class="mark" aria-hidden="true"><i></i><i class="o"></i><i></i><i></i><i class="a"></i><i></i><i></i><i class="o"></i><i></i></span></div>
   <a class="logo" href="#top">Ark's Apps</a>
-  <nav class="nav" aria-label="Main"><a href="#now">Now</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <span></span>
   <div class="hd-r"><a class="start" href="mailto:hello@akapps.uk?subject=New%20project">START A PROJECT</a></div>
 </header>
 
@@ -83,10 +83,8 @@ h1{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:clamp(
     <div class="copy">
       <p class="eyebrow"><i></i>Ark's Apps · UK, worldwide</p>
       <h1 id="h1">Apps that run your business operations</h1>
-      <p class="sub">I'm Ark, an interface designer. I design and build screens, systems and the data behind them.</p>
-      <p class="pt">From the first sketch to a live app or integration</p>
+      <p class="sub">Designed and built by Ark.</p>
       <a class="pill" href="mailto:hello@akapps.uk?subject=New%20project">Start a project</a>
-      <p class="meta">Map the work. Design the screens. Build the system.</p>
     </div>
   </section>
 
@@ -107,9 +105,9 @@ a.card:hover .go{color:var(--ink);transform:translateX(3px)}
 .where{display:flex;justify-content:space-between;padding:16px 24px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
 </style>
   <aside class="col" aria-label="More">
-    <div class="card now" id="now"><span class="lb">Busy with now</span><span class="t"><span class="sc">enroute</span><span class="sn">Cargo bike delivery</span></span><span class="d">A web planner for base and a rider app. Works offline, with LoRa radio when there's no signal. In development, 2027.</span></div>
-    <a class="card" id="about" href="https://clutch.co/profile/ark-kaufman"><span class="lb">About</span><span class="go">↗</span><span class="t"><span class="sc">since 2010</span><span class="sn">UX and UI</span></span><span class="d">Interfaces for web and mobile apps, for startups and small businesses. Rated 5.0 on Clutch from 3 verified reviews.</span></a>
-    <a class="card" id="contact" href="mailto:hello@akapps.uk"><span class="lb">Contact</span><span class="go">→</span><span class="t"><span class="sc">say hello</span><span class="sn">hello@akapps.uk</span></span><span class="d">Send a short note about your business and what slows the team down.</span></a>
+    <div class="card now" id="now"><span class="lb">Busy with now</span><span class="t"><span class="sc">enroute</span><span class="sn">Cargo bike delivery</span></span><span class="d">In development, 2027.</span></div>
+    <a class="card" id="about" href="https://clutch.co/profile/ark-kaufman"><span class="lb">About</span><span class="go">↗</span><span class="t"><span class="sc">since 2010</span><span class="sn">UX and UI</span></span><span class="d">5.0 on Clutch</span></a>
+    <a class="card" id="contact" href="mailto:hello@akapps.uk"><span class="lb">Contact</span><span class="go">→</span><span class="t"><span class="sc">say hello</span><span class="sn">hello@akapps.uk</span></span></a>
     <div class="where"><span>Isle of Wight · UK</span><span id="clock">--:--</span></div>
   </aside>
 </main>
@@ -140,7 +138,7 @@ a.card:hover .go{color:var(--ink);transform:translateX(3px)}
 </style>
 <footer class="ft">
   <div></div>
-  <div><details><summary>Privacy</summary><p>This website collects no personal data and sets no cookies. If you email hello@akapps.uk, your message is used only to reply to you. Each app has its own privacy policy.</p></details></div>
+  <div><details><summary>Privacy</summary><p>No cookies, no tracking. Emails are only used to reply.</p></details></div>
   <div class="legal"><span>© 2026 Arkadzi Kaufman, trading as Ark's Apps</span></div>
 </footer>
 </div>
@@ -187,8 +185,8 @@ function draw(t){
     const k=j*cols+i,s=seed[k];let v=field[k];
     if(v<.1&&s>.988)v=.15;
     const g=glyph(v,i,j);if(!g)continue;
-    ctx.fillStyle=v>.82?(s>.72?"#7cc4ff":"#b9bec2"):v>.6?"#7d8286":v>.3?"#4e5357":"#34383b";
-    if(!reduce&&t&&v>.6&&v<=.82&&Math.sin(t/700+s*6.28)>.6)ctx.fillStyle="#b9bec2";
+    ctx.fillStyle=v>.82?"#5d6266":v>.6?"#44484c":v>.3?"#33373a":"#26292c";
+    if(!reduce&&t&&v>.6&&v<=.82&&Math.sin(t/1400+s*6.28)>.85)ctx.fillStyle="#54595d";
     ctx.fillText(g,i*CELL+CELL/2,j*CELL+CELL/2);
   }
 }
